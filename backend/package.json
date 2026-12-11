@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
+  "engines": {
+    "node": "^20.19.0 || >=22.0.0"
+  },
   "scripts": {
     "start": "nodemon server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -11,16 +14,21 @@
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.6",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
+    "express": "^4.22.3",
     "express-mongo-sanitize": "^2.2.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.1",
-    "mongoose": "^8.5.3",
+    "mongoose": "^9.13.4",
     "nodemon": "^3.1.9",
     "stripe": "^13.4.0",
-    "validator": "^13.12.0"
+    "validator": "^13.15.22"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
   }
 }

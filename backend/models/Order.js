@@ -75,7 +75,7 @@ const orderSchema = new Schema(
 );
 
 // Calculate totalPrice before saving the order
-orderSchema.pre("save", async function (next) {
+orderSchema.pre("save", async function () {
   this.totalPrice = this.products.reduce(
     (total, item) => total + item.price * item.quantity,
     0
@@ -83,7 +83,6 @@ orderSchema.pre("save", async function (next) {
   const settings = await Settings.findOne();
   const shippingPrice = settings ? settings.shippingPrice : 0;
   this.totalPrice += shippingPrice;
-  next();
 });
 
 const Order = model("Order", orderSchema);
